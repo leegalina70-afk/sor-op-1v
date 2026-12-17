@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>СОР: Основы права, 9 класс (Вариант 1)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      display: none;
+    }
+
+    .sticky-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .student-badge {
+      font-size: 14px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .student-badge strong {
+      color: var(--text);
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 16px;
+      border: 1px solid #bfdbfe;
+      flex-shrink: 0;
+    }
+
+    .timer-box.warning {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border-color: #fde68a;
+    }
+
+    .timer-box.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 {
+      font-size: 22px;
+      line-height: 1.3;
+      margin: 0 0 8px 0;
+      color: #0f172a;
+    }
+
+    h2 {
+      font-size: 18px;
+      line-height: 1.35;
+      margin: 0;
+      color: #0f172a;
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0 0 16px 0;
+    }
+
+    .task-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .points-badge {
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .task-intro {
+      margin: 0 0 14px 0;
+    }
+
+    .hint {
+      margin: 0 0 8px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .rules-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .rules-list li {
+      margin-bottom: 8px;
+    }
+
+    .privacy-warning {
+      background: var(--warn-soft);
+      border: 1.5px solid #fde68a;
+      color: #92400e;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .privacy-warning strong {
+      display: block;
+      margin-bottom: 2px;
+      color: #78350f;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--text);
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .code-error {
+      display: none;
+      color: var(--danger);
+      font-size: 14px;
+      font-weight: 500;
+      margin-top: 6px;
+    }
+
+    .notice {
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .notice.error {
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      color: var(--danger);
+    }
+
+    .notice.info {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: inherit;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.15s, opacity 0.15s;
+      width: 100%;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+      opacity: 0.75;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .period-block {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .period-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: #0f172a;
+      margin-bottom: 10px;
+      overflow-wrap: break-word;
+    }
+
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-list.row-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s, background-color 0.15s;
+      min-height: 44px;
+      font-family: inherit;
+      color: var(--text);
+      width: 100%;
+    }
+
+    .option-card:hover {
+      border-color: #93c5fd;
+    }
+
+    .option-card:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 2px;
+    }
+
+    .option-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-radio {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #94a3b8;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+    }
+
+    .option-card.selected .option-radio {
+      border-color: var(--primary);
+    }
+
+    .option-card.selected .option-radio::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .option-text {
+      font-size: 14px;
+      line-height: 1.35;
+      color: var(--text);
+      overflow-wrap: break-word;
+    }
+
+    .thesis-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      color: #334155;
+      margin-bottom: 14px;
+      font-size: 15px;
+      overflow-wrap: break-word;
+    }
+
+    .textarea-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+      gap: 8px;
+    }
+
+    .status-bar {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+
+    .result-banner {
+      background: var(--success-soft);
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .result-banner h2 {
+      color: var(--success);
+      margin-bottom: 6px;
+    }
+
+    .result-banner.pending {
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+    }
+
+    .result-banner.pending h2 {
+      color: var(--primary);
+    }
+
+    .result-banner.error {
+      background: var(--warn-soft);
+      border-color: #fde68a;
+    }
+
+    .result-banner.error h2 {
+      color: var(--warn);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 420px) {
+      .container {
+        padding: 12px;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+
+      .task-header h2 {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header" id="stickyHeader">
+    <div class="sticky-inner">
+      <div class="student-badge" id="headerStudentInfo">Код</div>
+      <div class="timer-box" id="timerBox">
+        <span aria-hidden="true">⏱</span>
+        <span id="timerDisplay">25:00</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="startScreen">
+      <div class="card">
+        <h1 id="examMainTitle">СОР: Основы права, 9 класс</h1>
+        <p class="subtitle">Вариант 1 • Максимум 19 баллов • 25 минут</p>
+
+        <div class="privacy-warning">
+          <strong>ВНИМАНИЕ: защита персональных данных</strong>
+          Не указывайте фамилию и имя. Введите только индивидуальный код, присвоенный учителем (например: 9А-07).
+        </div>
+
+        <ul class="rules-list">
+          <li><strong>Время выполнения:</strong> 25 минут. Отсчёт начинается на сервере после нажатия кнопки «Начать работу» и продолжается, даже если страница обновится.</li>
+          <li><strong>Максимальный балл:</strong> 19 баллов. Задания № 1–3 (9 баллов) проверяются автоматически на сервере, задания № 4–6 (10 баллов) проверяет учитель по критериям.</li>
+          <li><strong>Самостоятельность:</strong> вставка текста не запрещена, но каждая вставка, копирование и уход со страницы фиксируются и передаются учителю вместе с работой.</li>
+          <li><strong>Сдача работы:</strong> после завершения ответы уходят учителю. Повторно сдать тот же вариант с тем же кодом нельзя.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div id="startError" class="notice error hidden"></div>
+
+        <div class="form-group">
+          <label for="studentCode">Индивидуальный код ученика (без ФИО) *</label>
+          <input type="text" id="studentCode" placeholder="Например: 9А-07" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+          <div class="code-error" id="codeError">Нельзя вводить фамилию и имя (обнаружен пробел). Укажите только присвоенный код, например: 9А-07.</div>
+        </div>
+        <div class="form-group">
+          <label for="studentClass">Класс *</label>
+          <input type="text" id="studentClass" placeholder="Например: 9А" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+        </div>
+        <button class="btn btn-primary" id="startBtn" disabled>Начать работу</button>
+      </div>
+    </section>
+
+    <section id="loadingScreen" class="hidden">
+      <div class="card">
+        <h2>Проверяем незавершённую работу…</h2>
+        <p class="task-intro">Таймер и ответы восстанавливаются с сервера.</p>
+        <div id="loadingError" class="notice error hidden"></div>
+        <button class="btn btn-secondary hidden" id="resumeRetryBtn">Продолжить</button>
+        <button class="btn btn-secondary" id="loadingResetBtn">Начать заново (ответы будут потеряны)</button>
+      </div>
+    </section>
+
+    <section id="examScreen" class="hidden">
+      <div id="tasksRoot"></div>
+
+      <div class="card">
+        <div class="status-bar" id="completionStatus">Заполните все задания перед завершением работы.</div>
+        <button class="btn btn-primary" id="submitBtn">Завершить работу и отправить учителю</button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="hidden">
+      <div class="card">
+        <div class="result-banner pending" id="resultBanner">
+          <h2 id="resultStatusTitle">Отправляем работу учителю…</h2>
+          <p id="resultStatusDesc" style="margin:0 0 8px 0; font-size:14px; color:#334155;">Пожалуйста, не закрывайте страницу пару секунд.</p>
+          <p id="resultExtra" style="margin:0; font-size:14px; color:#334155;"></p>
+        </div>
+
+        <div id="fallbackBlock" class="hidden">
+          <p style="font-weight:600; color:var(--danger); margin-bottom:10px;">
+            Автоматическая отправка не прошла (возможно, слабый интернет). Работа сохранена на этом устройстве.
+          </p>
+          <button class="btn btn-primary" id="retrySendBtn">Повторить отправку</button>
+          <button class="btn btn-secondary" id="downloadTxtBtn">Скачать ответы (.txt) для учителя</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // Адрес веб-приложения Apps Script. Замените на свой адрес .../exec.
+    const API_URL = window.EXAM_API_URL || "https://script.google.com/macros/s/AKfycbwo_RHrps9K-36nkuCe4dJkhS2UHfIidYEtnx4vhPT6ds7KlvrJ4dnIdiP9f1D0JlE_/exec";
+
+    /* VARIANT_CONFIG_START */
+    const VARIANT = {
+      "id": "v1",
+      "title": "Основы права, 9 класс",
+      "label": "Вариант 1",
+      "durationMinutes": 25,
+      "totalPoints": 19,
+      "tasks": [
+        {
+          "id": "task1",
+          "kind": "match",
+          "number": 1,
+          "points": 4,
+          "title": "Функции органов государственной власти",
+          "intro": "Для каждого полномочия выберите орган, к ведению которого оно относится.",
+          "items": [
+            { "id": "t1_1", "prompt": "принимает законы Республики Казахстан" },
+            { "id": "t1_2", "prompt": "определяет и реализует государственную политику по развитию науки и техники" },
+            { "id": "t1_3", "prompt": "ведёт переговоры и подписывает международные договоры" },
+            { "id": "t1_4", "prompt": "обеспечивает исполнение республиканского бюджета" }
+          ],
+          "options": [
+            { "id": "pres", "text": "Президент" },
+            { "id": "kur", "text": "Курултай" },
+            { "id": "gov", "text": "Правительство" },
+            { "id": "sc", "text": "Верховный суд" },
+            { "id": "mas", "text": "Маслихат" }
+          ]
+        },
+        {
+          "id": "task2",
+          "kind": "choice",
+          "number": 2,
+          "points": 1,
+          "title": "Избирательное право",
+          "prompt": "Право граждан Казахстана избирать Президента, депутатов Курултая и депутатов маслихатов — это:",
+          "options": [
+            { "id": "opt1", "text": "активное избирательное право" },
+            { "id": "opt2", "text": "пассивное избирательное право" },
+            { "id": "opt3", "text": "косвенное избирательное право" }
+          ]
+        },
+        {
+          "id": "task3",
+          "kind": "match",
+          "number": 3,
+          "points": 4,
+          "title": "Виды собственности",
+          "intro": "Для каждого примера определите вид собственности.",
+          "items": [
+            { "id": "t3_1", "prompt": "квартира, купленная учителем на собственные накопления" },
+            { "id": "t3_2", "prompt": "склад и оборудование производственного кооператива, созданного группой предпринимателей" },
+            { "id": "t3_3", "prompt": "недра, водные объекты и автомобильные дороги между областями" },
+            { "id": "t3_4", "prompt": "школа и поликлиника, содержание которых финансируется из местного бюджета" }
+          ],
+          "options": [
+            { "id": "priv_cit", "text": "Частная собственность гражданина" },
+            { "id": "priv_org", "text": "Частная собственность негосударственного юридического лица" },
+            { "id": "rep", "text": "Республиканская собственность" },
+            { "id": "comm", "text": "Коммунальная собственность" }
+          ]
+        },
+        {
+          "id": "task4",
+          "kind": "open",
+          "number": 4,
+          "points": 2,
+          "title": "Принудительный труд",
+          "caseText": "«В мебельной мастерской столяр отказался выйти на работу в субботу: по графику это был его выходной день. Руководитель ответил: «Не выйдешь — уволю», — и столяр в субботу отработал полную смену. Оплата за этот день ему не начислялась.»",
+          "question": "Есть ли в этой ситуации признаки принудительного труда? Объясните, почему вы так считаете.",
+          "limit": 400
+        },
+        {
+          "id": "task5",
+          "kind": "open",
+          "number": 5,
+          "points": 4,
+          "title": "Рабочее время: табель и оплата",
+          "caseText": "«В понедельник в мебельной мастерской закончились пиломатериалы: столяр 6 часов не выполнял работу, но оставался на рабочем месте. Мастер не внёс эти часы в табель. Во вторник, чтобы наверстать заказ, столяр по просьбе мастера остался после смены ещё на 4 часа; письменного согласия и приказа не оформляли, а в табеле стоит обычная смена.»",
+          "question": "Что должно быть внесено в табель рабочего времени за оба дня и как оплачивается каждый из этих периодов?",
+          "note": "Отвечайте короткими фразами по пунктам: понедельник — …, вторник — ….",
+          "limit": 400
+        },
+        {
+          "id": "task6",
+          "kind": "open",
+          "number": 6,
+          "points": 4,
+          "title": "Свобода труда и запрет дискриминации",
+          "caseText": "«В частной фирме ищут бухгалтера. В объявлении указано: «Требуется бухгалтер: высшее экономическое образование, опыт работы не менее 2 лет, возраст до 30 лет».»",
+          "question": "1) Какое требование обосновано характером работы и почему? 2) Какое требование ограничивает доступ к работе и почему? 3) Как переписать объявление, чтобы оно не нарушало принцип свободы труда и запрет дискриминации?",
+          "note": "Отвечайте короткими фразами по пунктам: 1) …, 2) …, 3) ….",
+          "limit": 400
+        }
+      ]
+    };
+    /* VARIANT_CONFIG_END */
+
+    const SESSION_KEY = "sor_pravo_" + VARIANT.id + "_session";
+    const TOTAL_CHARS_LIMIT = 400;
+    const NETWORK_TIMEOUT_MS = 12000;
+
+    const state = {
+      sessionId: null,
+      deadline: 0,          // серверное время окончания, мс
+      offsetMs: 0,          // серверное время минус локальное
+      localStartedAt: 0,
+      localDeadline: 0,     // 25 минут от старта по локальным часам
+      started: false,
+      finished: false,
+      submitting: false,
+      answers: {},
+      paste: {},
+      order: {},
+      tabSwitches: 0,
+      hiddenMs: 0,
+      hiddenSince: 0,
+      remainingMs: 0,
+      timerId: null,
+      saveTimer: null,
+      lastReceipt: null
+    };
+
+    VARIANT.tasks.forEach(function (task) {
+      if (task.kind === "match") {
+        state.answers[task.id] = {};
+        task.items.forEach(function (item) { state.answers[task.id][item.id] = null; });
+      } else if (task.kind === "choice") {
+        state.answers[task.id] = null;
+      } else {
+        state.answers[task.id] = "";
+        state.paste[task.id] = 0;
+      }
+    });
+
+    // ---------- утилиты ----------
+    function $(id) { return document.getElementById(id); }
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined && text !== null) node.textContent = text;
+      return node;
+    }
+
+    function plural(n, one, few, many) {
+      const mod10 = n % 10;
+      const mod100 = n % 100;
+      if (mod10 === 1 && mod100 !== 11) return one;
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return few;
+      return many;
+    }
+
+    function showToast(message) {
+      const toast = $("toast");
+      toast.textContent = message;
+      toast.style.display = "block";
+      clearTimeout(toast._hideTimer);
+      toast._hideTimer = setTimeout(function () { toast.style.display = "none"; }, 3000);
+    }
+
+    function showScreen(name) {
+      $("startScreen").classList.toggle("hidden", name !== "start");
+      $("loadingScreen").classList.toggle("hidden", name !== "loading");
+      $("examScreen").classList.toggle("hidden", name !== "exam");
+      $("resultScreen").classList.toggle("hidden", name !== "result");
+      $("stickyHeader").style.display = name === "exam" ? "block" : "none";
+    }
+
+    // ---------- транспорт ----------
+    function api(payload) {
+      if (!API_URL || API_URL.indexOf("PASTE_") === 0) {
+        return Promise.reject({ kind: "config" });
+      }
+      const controller = new AbortController();
+      const timer = setTimeout(function () { controller.abort(); }, NETWORK_TIMEOUT_MS);
+      return fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+        redirect: "follow"
+      }).then(function (response) {
+        clearTimeout(timer);
+        if (!response.ok) throw { kind: "http", status: response.status };
+        return response.json();
+      }).then(function (data) {
+        if (data && data.serverNow) {
+          state.offsetMs = Number(data.serverNow) - Date.now();
+        }
+        return data;
+      }).catch(function (error) {
+        clearTimeout(timer);
+        if (error && error.kind) throw error;
+        throw { kind: "network" };
+      });
+    }
+
+    function errorText(code) {
+      switch (code) {
+        case "ALREADY_SUBMITTED":
+          return "Работа по этому варианту с этим кодом уже сдана. Повторная сдача невозможна — обратитесь к учителю.";
+        case "UNKNOWN_CODE":
+          return "Код не найден в списке класса. Проверьте код или обратитесь к учителю.";
+        case "BAD_VARIANT":
+          return "Этот вариант не принимается сервером. Обратитесь к учителю.";
+        default:
+          return "Не удалось начать работу. Проверьте интернет и попробуйте ещё раз; если не помогает — обратитесь к учителю.";
+      }
+    }
+
+    function showStartError(text) {
+      const box = $("startError");
+      if (!text) { box.classList.add("hidden"); box.textContent = ""; return; }
+      box.textContent = text;
+      box.classList.remove("hidden");
+    }
+
+    // ---------- локальное состояние ----------
+    function saveLocal() {
+      if (!state.sessionId) return;
+      const payload = {
+        sessionId: state.sessionId,
+        deadline: state.deadline,
+        code: $("studentCode").value.trim(),
+        cls: $("studentClass").value.trim(),
+        variant: VARIANT.id,
+        startedAt: state.localStartedAt,
+        localDeadline: state.localDeadline,
+        answers: state.answers,
+        paste: state.paste,
+        order: state.order,
+        tabSwitches: state.tabSwitches,
+        hiddenMs: state.hiddenMs,
+        savedAt: Date.now(),
+        submitted: false
+      };
+      try { localStorage.setItem(SESSION_KEY, JSON.stringify(payload)); } catch (e) {}
+    }
+
+    function saveLocalDebounced() {
+      clearTimeout(state.saveTimer);
+      state.saveTimer = setTimeout(saveLocal, 250);
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function clearLocal() {
+      try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+    }
+
+    function markLocalSubmitted(receipt) {
+      const saved = loadLocal() || {};
+      saved.submitted = true;
+      saved.receipt = receipt || null;
+      try { localStorage.setItem(SESSION_KEY, JSON.stringify(saved)); } catch (e) {}
+    }
+
+    // ---------- таймер ----------
+    function serverNow() { return Date.now() + state.offsetMs; }
+
+    function remainingMs() {
+      // Минуты ученика (25 от старта) и жёсткий серверный дедлайн (+2 минуты на сеть).
+      const fromLocal = state.localDeadline ? state.localDeadline - Date.now() : Infinity;
+      const fromServer = state.deadline ? state.deadline - serverNow() : Infinity;
+      if (fromLocal === Infinity && fromServer === Infinity) return 0;
+      return Math.max(0, Math.min(fromLocal, fromServer));
+    }
+
+    function formatTime(totalSeconds) {
+      const sec = Math.max(0, totalSeconds);
+      return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
+    }
+
+    function updateTimerUI() {
+      const seconds = Math.ceil(state.remainingMs / 1000);
+      $("timerDisplay").textContent = formatTime(seconds);
+      const box = $("timerBox");
+      box.classList.remove("warning", "danger");
+      if (seconds <= 60) box.classList.add("danger");
+      else if (seconds <= 300) box.classList.add("warning");
+    }
+
+    function startTimer() {
+      clearInterval(state.timerId);
+      state.remainingMs = remainingMs();
+      updateTimerUI();
+      state.timerId = setInterval(function () {
+        state.remainingMs = remainingMs();
+        updateTimerUI();
+        if (state.remainingMs <= 0 && !state.finished && !state.submitting) {
+          submit("timeout");
+        }
+      }, 500);
+    }
+
+    // ---------- перемешивание ----------
+    function shuffle(list) {
+      const copy = list.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function shuffleIds(list) {
+      return shuffle(list.map(function (item) { return item.id; }));
+    }
+
+    function makeOrder(task) {
+      const order = {};
+      if (task.kind === "match") {
+        order.items = shuffleIds(task.items);
+        order.options = shuffleIds(task.options);
+        // Свой порядок вариантов для каждого пункта: иначе верные ответы
+        // выстраиваются «лесенкой» и позиция подсказывает ответ.
+        order.perItem = {};
+        task.items.forEach(function (item) {
+          order.perItem[item.id] = shuffleIds(task.options);
+        });
+      } else if (task.kind === "choice") {
+        order.options = shuffleIds(task.options);
+      }
+      return order;
+    }
+
+    function isOrderValid(order, task) {
+      if (!order) return false;
+      const check = function (ids, list) {
+        if (!Array.isArray(ids) || ids.length !== list.length) return false;
+        const a = ids.slice().sort().join("|");
+        const b = list.map(function (x) { return x.id; }).sort().join("|");
+        return a === b;
+      };
+      if (task.kind === "match") {
+        if (!check(order.items, task.items) || !check(order.options, task.options)) return false;
+        if (!order.perItem) return false;
+        return task.items.every(function (item) { return check(order.perItem[item.id], task.options); });
+      }
+      if (task.kind === "choice") return check(order.options, task.options);
+      return true;
+    }
+
+    function ordered(list, ids) {
+      const map = {};
+      list.forEach(function (item) { map[item.id] = item; });
+      return ids.map(function (id) { return map[id]; }).filter(Boolean);
+    }
+
+    // ---------- отрисовка ----------
+    function renderTasks() {
+      const root = $("tasksRoot");
+      root.innerHTML = "";
+      VARIANT.tasks.forEach(function (task) {
+        const card = el("div", "card");
+
+        const header = el("div", "task-header");
+        header.appendChild(el("h2", null, "Вопрос " + task.number + ". " + task.title));
+        header.appendChild(el("span", "points-badge", task.points + " " + plural(task.points, "балл", "балла", "баллов")));
+        card.appendChild(header);
+
+        if (task.kind === "match") renderMatch(card, task);
+        else if (task.kind === "choice") renderChoice(card, task);
+        else renderOpen(card, task);
+
+        root.appendChild(card);
+      });
+    }
+
+    function renderMatch(card, task) {
+      if (task.intro) card.appendChild(el("p", "task-intro", task.intro));
+      const items = ordered(task.items, state.order[task.id].items);
+      const perItem = state.order[task.id].perItem || {};
+
+      items.forEach(function (item, index) {
+        const block = el("div", "period-block");
+        block.appendChild(el("div", "period-title", (index + 1) + ") " + item.prompt));
+
+        const list = el("div", "option-list row-options");
+        const options = ordered(task.options, perItem[item.id] || state.order[task.id].options);
+        options.forEach(function (option) {
+          const button = el("button", "option-card");
+          button.type = "button";
+          button.setAttribute("aria-pressed", "false");
+
+          const radio = el("span", "option-radio");
+          radio.setAttribute("aria-hidden", "true");
+          button.appendChild(radio);
+          button.appendChild(el("span", "option-text", option.text));
+
+          const selected = state.answers[task.id][item.id] === option.id;
+          if (selected) {
+            button.classList.add("selected");
+            button.setAttribute("aria-pressed", "true");
+          }
+
+          button.addEventListener("click", function () {
+            state.answers[task.id][item.id] = option.id;
+            Array.prototype.forEach.call(list.querySelectorAll(".option-card"), function (node) {
+              node.classList.remove("selected");
+              node.setAttribute("aria-pressed", "false");
+            });
+            button.classList.add("selected");
+            button.setAttribute("aria-pressed", "true");
+            updateCompletionStatus();
+            saveLocalDebounced();
+          });
+
+          list.appendChild(button);
+        });
+
+        block.appendChild(list);
+        card.appendChild(block);
+      });
+    }
+
+    function renderChoice(card, task) {
+      if (task.prompt) card.appendChild(el("p", "task-intro", task.prompt));
+      const options = ordered(task.options, state.order[task.id].options);
+      const list = el("div", "option-list");
+
+      options.forEach(function (option) {
+        const button = el("button", "option-card");
+        button.type = "button";
+        button.setAttribute("aria-pressed", "false");
+
+        const radio = el("span", "option-radio");
+        radio.setAttribute("aria-hidden", "true");
+        button.appendChild(radio);
+        button.appendChild(el("span", "option-text", option.text));
+
+        if (state.answers[task.id] === option.id) {
+          button.classList.add("selected");
+          button.setAttribute("aria-pressed", "true");
+        }
+
+        button.addEventListener("click", function () {
+          state.answers[task.id] = option.id;
+          Array.prototype.forEach.call(list.querySelectorAll(".option-card"), function (node) {
+            node.classList.remove("selected");
+            node.setAttribute("aria-pressed", "false");
+          });
+          button.classList.add("selected");
+          button.setAttribute("aria-pressed", "true");
+          updateCompletionStatus();
+          saveLocalDebounced();
+        });
+
+        list.appendChild(button);
+      });
+
+      card.appendChild(list);
+    }
+
+    function renderOpen(card, task) {
+      if (task.caseText) card.appendChild(el("div", "thesis-box", task.caseText));
+      if (task.question) card.appendChild(el("p", "task-intro", task.question));
+      if (task.note) card.appendChild(el("p", "hint", task.note));
+
+      const textarea = el("textarea");
+      textarea.id = "answer_" + task.id;
+      textarea.setAttribute("maxlength", String(TOTAL_CHARS_LIMIT));
+      textarea.setAttribute("autocomplete", "off");
+      textarea.setAttribute("autocorrect", "off");
+      textarea.setAttribute("spellcheck", "true");
+      textarea.setAttribute("placeholder", "Пишите здесь. Короткими фразами по пунктам.");
+      textarea.setAttribute("aria-label", "Ответ на вопрос " + task.number);
+      textarea.value = state.answers[task.id] || "";
+
+      const footer = el("div", "textarea-footer");
+      footer.appendChild(el("span", null, "Оптимально 300–400 знаков"));
+      const counter = el("span", null, textarea.value.length + " / " + TOTAL_CHARS_LIMIT);
+      footer.appendChild(counter);
+
+      textarea.addEventListener("input", function () {
+        state.answers[task.id] = textarea.value;
+        counter.textContent = textarea.value.length + " / " + TOTAL_CHARS_LIMIT;
+        updateCompletionStatus();
+        saveLocalDebounced();
+      });
+
+      textarea.addEventListener("paste", function () { registerPaste(task); });
+      textarea.addEventListener("drop", function () { registerPaste(task); });
+
+      card.appendChild(textarea);
+      card.appendChild(footer);
+    }
+
+    function registerPaste(task) {
+      state.paste[task.id] = (state.paste[task.id] || 0) + 1;
+      showToast("Вставка зафиксирована и будет видна учителю");
+      saveLocalDebounced();
+    }
+
+    function updateCompletionStatus() {
+      const incomplete = [];
+      VARIANT.tasks.forEach(function (task) {
+        if (task.kind === "match") {
+          const full = task.items.every(function (item) { return !!state.answers[task.id][item.id]; });
+          if (!full) incomplete.push("№" + task.number);
+        } else if (task.kind === "choice") {
+          if (!state.answers[task.id]) incomplete.push("№" + task.number);
+        } else if ((state.answers[task.id] || "").trim().length < 15) {
+          incomplete.push("№" + task.number);
+        }
+      });
+
+      const statusEl = $("completionStatus");
+      if (!incomplete.length) {
+        statusEl.innerHTML = '<strong style="color:var(--success);">Все задания заполнены.</strong> Можно перепроверить ответы или завершить работу.';
+      } else {
+        statusEl.textContent = "Не заполнены полностью: " + incomplete.join(", ") + ". Вы можете вернуться к ним до завершения работы.";
+      }
+    }
+
+    // ---------- старт ----------
+    const codeInput = $("studentCode");
+    const classInput = $("studentClass");
+    const startBtn = $("startBtn");
+
+    function validateStartInputs() {
+      const value = codeInput.value.trim();
+      const hasSpace = /\s/.test(value);
+      $("codeError").style.display = hasSpace ? "block" : "none";
+      startBtn.disabled = !(value.length >= 2 && !hasSpace && classInput.value.trim().length >= 1);
+    }
+
+    codeInput.addEventListener("input", validateStartInputs);
+    classInput.addEventListener("input", validateStartInputs);
+
+    function setButtonBusy(button, busy, label) {
+      button.disabled = busy;
+      button.textContent = label;
+    }
+
+    function beginSession(options) {
+      state.sessionId = options.sessionId;
+      state.deadline = Number(options.deadline);
+      state.localStartedAt = options.localStartedAt || Date.now();
+      state.localDeadline = Math.min(
+        state.deadline,
+        options.localDeadline || (state.localStartedAt + VARIANT.durationMinutes * 60000)
+      );
+      state.remainingMs = remainingMs();
+      state.started = true;
+      state.finished = false;
+
+      if (options.order) {
+        state.order = options.order;
+      } else {
+        state.order = {};
+        VARIANT.tasks.forEach(function (task) { state.order[task.id] = makeOrder(task); });
+      }
+
+      if (options.answers) state.answers = sanitizeAnswers(options.answers);
+      if (options.paste) state.paste = options.paste;
+      if (typeof options.tabSwitches === "number") state.tabSwitches = options.tabSwitches;
+      if (typeof options.hiddenMs === "number") state.hiddenMs = options.hiddenMs;
+
+      $("headerStudentInfo").innerHTML = "Код: <strong>" + escapeHtml(codeInput.value.trim()) + "</strong> • " + escapeHtml(classInput.value.trim());
+
+      renderTasks();
+      updateCompletionStatus();
+      showScreen("exam");
+      window.scrollTo({ top: 0, behavior: "auto" });
+      startTimer();
+      saveLocal();
+    }
+
+    function sanitizeAnswers(saved) {
+      // Черновик из localStorage мог остаться от прошлой версии файла.
+      const clean = {};
+      VARIANT.tasks.forEach(function (task) {
+        const value = saved ? saved[task.id] : null;
+        if (task.kind === "match") {
+          clean[task.id] = {};
+          task.items.forEach(function (item) {
+            clean[task.id][item.id] = value && typeof value === "object" ? (value[item.id] || null) : null;
+          });
+        } else if (task.kind === "choice") {
+          clean[task.id] = typeof value === "string" ? value : null;
+        } else {
+          clean[task.id] = typeof value === "string" ? value : "";
+        }
+      });
+      return clean;
+    }
+
+    function escapeHtml(text) {
+      return String(text).replace(/[&<>"']/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+      });
+    }
+
+    startBtn.addEventListener("click", function () {
+      const code = codeInput.value.trim();
+      const cls = classInput.value.trim();
+      if (!code || /\s/.test(code) || !cls) return;
+
+      showStartError(null);
+      setButtonBusy(startBtn, true, "Подключаемся…");
+
+      api({ action: "start", code: code, cls: cls, variant: VARIANT.id }).then(function (response) {
+        if (!response || response.status !== "ok" || !response.sessionId) {
+          showStartError(errorText(response && response.code));
+          return;
+        }
+        beginSession({
+          sessionId: response.sessionId,
+          deadline: Number(response.deadline),
+          order: null
+        });
+      }).catch(function (error) {
+        if (error.kind === "config") {
+          showStartError("В файле не указан адрес сервера. Обратитесь к учителю.");
+        } else {
+          showStartError("Нет связи с сервером. Проверьте интернет и нажмите «Начать работу» ещё раз.");
+        }
+      }).finally(function () {
+        setButtonBusy(startBtn, false, "Начать работу");
+      });
+    });
+
+    // ---------- уход со страницы ----------
+    document.addEventListener("visibilitychange", function () {
+      if (!state.started || state.finished) return;
+      if (document.hidden) {
+        state.tabSwitches += 1;
+        state.hiddenSince = Date.now();
+        saveLocal();
+      } else if (state.hiddenSince) {
+        state.hiddenMs += Date.now() - state.hiddenSince;
+        state.hiddenSince = 0;
+        saveLocal();
+      }
+    });
+
+    // ---------- сдача ----------
+    function collectPayload() {
+      const open = {};
+      VARIANT.tasks.forEach(function (task) {
+        if (task.kind === "open") open[task.id] = state.answers[task.id] || "";
+      });
+      return {
+        action: "submit",
+        sessionId: state.sessionId,
+        variant: VARIANT.id,
+        answers: state.answers,
+        open: open,
+        paste: state.paste,
+        tabSwitches: state.tabSwitches,
+        hiddenMs: state.hiddenMs + (state.hiddenSince ? Date.now() - state.hiddenSince : 0),
+        spentMs: state.localStartedAt ? Math.max(0, Date.now() - state.localStartedAt) : 0
+      };
+    }
+
+    function showResult(kind, receipt) {
+      const banner = $("resultBanner");
+      const title = $("resultStatusTitle");
+      const desc = $("resultStatusDesc");
+      const extra = $("resultExtra");
+      const fallback = $("fallbackBlock");
+
+      fallback.classList.add("hidden");
+      banner.className = "result-banner";
+
+      if (kind === "ok") {
+        title.textContent = "Работа принята и записана в ведомость";
+        desc.textContent = "Ответы переданы учителю. Баллы за вопросы № 4–6 выставит учитель после проверки; итог будет в ведомости.";
+        extra.textContent = "";
+      } else if (kind === "late") {
+        banner.className = "result-banner error";
+        title.textContent = "Работа принята, но сдана после отведённого времени";
+        desc.textContent = "Ответы переданы учителю. В ведомости будет пометка «опоздание».";
+        extra.textContent = "";
+      } else if (kind === "already") {
+        banner.className = "result-banner pending";
+        title.textContent = "Эта работа уже сдана";
+        desc.textContent = "Повторная отправка невозможна. Если это ошибка, обратитесь к учителю.";
+        extra.textContent = "";
+      } else if (kind === "network") {
+        banner.className = "result-banner error";
+        title.textContent = "Не удалось отправить автоматически";
+        desc.textContent = "Проверьте интернет и нажмите «Повторить отправку». Ответы сохранены на этом устройстве.";
+        extra.textContent = "";
+        fallback.classList.remove("hidden");
+      }
+
+      if (receipt && receipt.submittedAt && (kind === "ok" || kind === "late")) {
+        extra.textContent = "Время сдачи: " + receipt.submittedAt + ".";
+      }
+
+      showScreen("result");
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    function submit(reason) {
+      if (state.finished || state.submitting) return;
+      state.submitting = true;
+      clearInterval(state.timerId);
+      $("submitBtn").disabled = true;
+
+      showScreen("result");
+      $("resultBanner").className = "result-banner pending";
+      $("resultStatusTitle").textContent = "Отправляем работу учителю…";
+      $("resultStatusDesc").textContent = "Пожалуйста, не закрывайте страницу пару секунд.";
+      $("resultExtra").textContent = "";
+      $("fallbackBlock").classList.add("hidden");
+
+      saveLocal();
+
+      api(collectPayload()).then(function (response) {
+        if (response && response.status === "ok") {
+          state.finished = true;
+          state.lastReceipt = response.receipt || null;
+          markLocalSubmitted(response.receipt || null);
+          showResult(response.receipt && response.receipt.status === "опоздание" ? "late" : "ok", response.receipt);
+          return;
+        }
+        if (response && response.code === "ALREADY_SUBMITTED") {
+          state.finished = true;
+          markLocalSubmitted(null);
+          showResult("already");
+          return;
+        }
+        state.submitting = false;
+        state.finished = true;
+        $("submitBtn").disabled = false;
+        markLocalSubmitted(null);
+        showResult("network");
+      }).catch(function () {
+        state.submitting = false;
+        $("submitBtn").disabled = false;
+        showResult("network");
+      });
+    }
+
+    $("submitBtn").addEventListener("click", function () { submit("manual"); });
+    $("retrySendBtn").addEventListener("click", function () {
+      state.finished = false;
+      state.submitting = false;
+      submit("retry");
+    });
+
+    // ---------- резервный файл: только сырые ответы ----------
+    function buildRawReport() {
+      const lines = [];
+      lines.push("ОТВЕТЫ СОР (без проверки) — " + VARIANT.title + ", " + VARIANT.label);
+      lines.push("Код: " + codeInput.value.trim() + " | Класс: " + classInput.value.trim());
+      lines.push("Сдача: " + new Date().toLocaleString("ru-RU"));
+      lines.push("------------------------------------------------------------");
+
+      VARIANT.tasks.forEach(function (task) {
+        lines.push("");
+        lines.push("ВОПРОС " + task.number + ": " + task.title);
+        if (task.kind === "match") {
+          const optionsById = {};
+          task.options.forEach(function (option) { optionsById[option.id] = option.text; });
+          task.items.forEach(function (item, index) {
+            const chosen = state.answers[task.id][item.id];
+            lines.push("  " + (index + 1) + ") " + item.prompt);
+            lines.push("     выбор: " + (chosen ? optionsById[chosen] : "нет ответа"));
+          });
+        } else if (task.kind === "choice") {
+          const chosen = state.answers[task.id];
+          const found = task.options.filter(function (option) { return option.id === chosen; })[0];
+          lines.push("  выбор: " + (found ? found.text : "нет ответа"));
+        } else {
+          const text = (state.answers[task.id] || "").trim();
+          lines.push("  " + (text || "(ответ не дан)"));
+        }
+      });
+
+      lines.push("");
+      lines.push("------------------------------------------------------------");
+      lines.push("Баллы не выставлялись. Результат — в ведомости учителя.");
+      return lines.join("\n");
+    }
+
+    $("downloadTxtBtn").addEventListener("click", function () {
+      const blob = new Blob([buildRawReport()], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const safeCode = codeInput.value.trim().replace(/[^a-zA-Zа-яА-Я0-9_-]/g, "_") || "without-code";
+      link.href = url;
+      link.download = "SOR_Pravo_9_" + VARIANT.id + "_" + safeCode + ".txt";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast("Файл с ответами сохранён");
+    });
+
+    // ---------- восстановление ----------
+    function restoreSession(saved) {
+      codeInput.value = saved.code || "";
+      classInput.value = saved.cls || "";
+      validateStartInputs();
+
+      const orders = {};
+      VARIANT.tasks.forEach(function (task) {
+        const candidate = saved.order && saved.order[task.id];
+        orders[task.id] = isOrderValid(candidate, task) ? candidate : makeOrder(task);
+      });
+
+      beginSession({
+        sessionId: saved.sessionId,
+        deadline: Number(saved.deadline),
+        order: orders,
+        answers: saved.answers || null,
+        paste: saved.paste || null,
+        tabSwitches: saved.tabSwitches || 0,
+        hiddenMs: saved.hiddenMs || 0,
+        localStartedAt: saved.startedAt || 0,
+        localDeadline: saved.localDeadline || 0
+      });
+
+      showToast("Работа восстановлена. Таймер продолжается.");
+    }
+
+    function boot() {
+      const saved = loadLocal();
+      if (!saved || !saved.sessionId) {
+        showScreen("start");
+        return;
+      }
+      if (saved.submitted) {
+        showResult("already");
+        return;
+      }
+
+      showScreen("loading");
+      $("loadingError").classList.add("hidden");
+      $("resumeRetryBtn").classList.add("hidden");
+
+      api({ action: "resume", sessionId: saved.sessionId }).then(function (response) {
+        if (response && response.status === "ok") {
+          saved.deadline = Number(response.deadline);
+          restoreSession(saved);
+          return;
+        }
+        if (response && response.code === "ALREADY_SUBMITTED") {
+          markLocalSubmitted(null);
+          showResult("already");
+          return;
+        }
+        if (response && (response.code === "SESSION_CLOSED" || response.code === "UNKNOWN_SESSION")) {
+          clearLocal();
+          showScreen("start");
+          showStartError("Предыдущая попытка закрыта сервером. Если вы не сдавали работу, обратитесь к учителю.");
+          return;
+        }
+        showLoadingError("Сервер не ответил. Попробуйте ещё раз.");
+      }).catch(function (error) {
+        if (error.kind === "config") {
+          showLoadingError("В файле не указан адрес сервера. Обратитесь к учителю.");
+        } else {
+          showLoadingError("Нет связи с сервером. Ответы и дедлайн сохранены — нажмите «Продолжить», когда появится интернет.");
+        }
+      });
+    }
+
+    function showLoadingError(text) {
+      const box = $("loadingError");
+      box.textContent = text;
+      box.classList.remove("hidden");
+      $("resumeRetryBtn").classList.remove("hidden");
+    }
+
+    $("resumeRetryBtn").addEventListener("click", boot);
+    $("loadingResetBtn").addEventListener("click", function () {
+      clearLocal();
+      showScreen("start");
+      showStartError("Черновик удалён. Новую попытку можно начать, только если работа ещё не сдана.");
+    });
+
+    boot();
+  })();
+  </script>
+</body>
+</html>
